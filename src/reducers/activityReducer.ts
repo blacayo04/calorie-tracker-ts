@@ -1,40 +1,59 @@
 import type { InitialState } from "../interfaces"
 
-export type ActivityActions = 
-{ type: 'guardar-actividad', payload: { newActivity: InitialState} } |
-{ type: 'verificar-id-activo', payload: { id: InitialState['id']}}
+export type ActivityActions =
+    { type: 'guardar-actividad', payload: { newActivity: InitialState } } |
+    { type: 'verificar-id-activo', payload: { id: InitialState['id'] } } |
+    { type: 'eliminar-actividad', payload: { id: InitialState['id'] } } 
 
 
 
 export interface ActivityState {
-    activities : InitialState[],
+    activities: InitialState[],
     activeID: InitialState['id']
 }
 
-export const initialState : ActivityState = {
+export const initialState: ActivityState = {
     activities: [],
     activeID: ''
 }
 
 export const activityReducer = (
-    state : ActivityState = initialState, 
-    actions : ActivityActions
+    state: ActivityState = initialState,
+    actions: ActivityActions
 ) => {
     switch (actions.type) {
-        case 'guardar-actividad':{
+        case 'guardar-actividad': {
+            let updatedActivities: InitialState[] = []
+
+            if (state.activeID) {
+                updatedActivities = state.activities.map(activity => activity.id === state.activeID ? actions.payload.newActivity : activity)
+
+            } else {
+                updatedActivities = [...state.activities, actions.payload.newActivity]
+            }
             return {
                 ...state,
-                activities: [...state.activities, actions.payload.newActivity],
+                activities: updatedActivities,
+                activeID: ''
             }
         }
         case 'verificar-id-activo': {
             return {
                 ...state,
-                activeId: actions.payload.id 
+                activeID: actions.payload.id
             }
-        } 
-    
-        default: 
+        }
+
+        case 'eliminar-actividad': {
+            const eliminado = state.activities.filter( activity => activity.id !== actions.payload.id )
+            return {
+                ...state,
+                activities: eliminado
+            }
+        }
+
+
+        default:
             return state
     }
 }

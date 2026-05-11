@@ -1,14 +1,18 @@
-import { useState, type Dispatch } from "react";
+import { useEffect, useState, type Dispatch } from "react";
 import { categories } from "../mock/mock.data";
 import { v4 as uuid } from "uuid";
 import type { InitialState } from "../interfaces";
-import type { ActivityActions } from "../reducers/activityReducer";
+import type {
+  ActivityActions,
+  ActivityState,
+} from "../reducers/activityReducer";
 
 type FormProps = {
   dispatch: Dispatch<ActivityActions>;
+  state: ActivityState;
 };
 
-export const Form = ({ dispatch }: FormProps) => {
+export const Form = ({ dispatch, state }: FormProps) => {
   const initialState: InitialState = {
     id: uuid(),
     category: 1,
@@ -16,6 +20,15 @@ export const Form = ({ dispatch }: FormProps) => {
     calories: 0,
   };
   const [data, setData] = useState<InitialState>(initialState);
+
+  useEffect(() => {
+    if (state.activeID) {
+      const selectedActivity = state.activities.filter(
+        (activity) => activity.id === state.activeID,
+      )[0];
+      setData(selectedActivity);
+    }
+  }, [state.activeID]);
 
   const handleChange = (
     e:

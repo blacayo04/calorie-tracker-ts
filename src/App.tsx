@@ -31,7 +31,7 @@ function App() {
 
       <section className="py-15 bg-hero px-5">
         <div className="max-w-4xl mx-auto">
-          <Form dispatch={dispatch} />
+          <Form dispatch={dispatch} state={state} />
         </div>
       </section>
 
