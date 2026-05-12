@@ -36,7 +36,7 @@ export const ActivityList = ({ activities, dispatch }: ActivityListProps) => {
           >
             <div className="space-y-2 relative">
               <p
-                className={`text-2xl font-black p-2 ${activitie.category === 1 ? "bg-red-600 text-white" : "bg-hero"}`}
+                className={`text-2xl font-black p-2 ${activitie.category === 1 ? "bg-gray-600 text-white" : "bg-hero"}`}
               >
                 {categoryName(+activitie.category)}
               </p>

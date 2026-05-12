@@ -15,7 +15,7 @@ function App() {
   return (
     <>
       <header className="bg-hero py-5">
-        <div className="max-w-4xl mx-auto flex justify-between">
+        <div className="max-w-4xl mx-auto flex justify-between items-center">
           <h1 className="uppercase font-bold text-text/80 text-4xl">
             Contador de calorias
           </h1>
@@ -47,7 +47,7 @@ function App() {
       </section>
 
       <section className="py-10 bg-hero">
-        <div className="max-w-4xl mx-auto space-y-4">
+        <div className="max-w-4xl mx-auto space-y-3">
           <ActivityList activities={state.activities} dispatch={dispatch} />
         </div>
       </section>
