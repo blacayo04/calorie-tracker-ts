@@ -3,7 +3,8 @@ import type { InitialState } from "../interfaces"
 export type ActivityActions =
     { type: 'guardar-actividad', payload: { newActivity: InitialState } } |
     { type: 'verificar-id-activo', payload: { id: InitialState['id'] } } |
-    { type: 'eliminar-actividad', payload: { id: InitialState['id'] } } 
+    { type: 'eliminar-actividad', payload: { id: InitialState['id'] } } |
+    { type: 'reiniciar-aplicacion'} 
 
 
 
@@ -12,8 +13,13 @@ export interface ActivityState {
     activeID: InitialState['id']
 }
 
+const localStorageActivities = () : InitialState[] => {
+    const activities =  localStorage.getItem('actividades')
+    return activities ? JSON.parse(activities) : []
+}
+
 export const initialState: ActivityState = {
-    activities: [],
+    activities: localStorageActivities(),
     activeID: ''
 }
 
@@ -49,6 +55,13 @@ export const activityReducer = (
             return {
                 ...state,
                 activities: eliminado
+            }
+        }
+        
+        case "reiniciar-aplicacion": {
+            return {
+                activities: [],
+                activeID: ''
             }
         }
 

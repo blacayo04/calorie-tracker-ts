@@ -1,4 +1,4 @@
-import { useEffect, useState, type Dispatch } from "react";
+import { useEffect, useState, type Dispatch, useMemo } from "react";
 import { categories } from "../mock/mock.data";
 import { v4 as uuid } from "uuid";
 import type { InitialState } from "../interfaces";
@@ -58,6 +58,13 @@ export const Form = ({ dispatch, state }: FormProps) => {
     const { activity, calories } = data;
     return activity.trim() !== "" && calories > 0;
   };
+
+  const handleReset = () => {
+    dispatch({ type: "reiniciar-aplicacion" });
+  };
+
+  const puedeReiniciarApp = () =>
+    useMemo(() => state.activities.length, [state.activities]);
   return (
     <form
       className="space-y-5 bg-white shadow-2xl p-10 rounded-lg"
@@ -112,7 +119,11 @@ export const Form = ({ dispatch, state }: FormProps) => {
           value={data.category === 1 ? "Guardar comida" : "Guardar ejercicio"}
           disabled={!isValidActivity()}
         />
-        <button className="bg-mist-500 w-full p-2 text-white uppercase text-lg cursor-pointer hover:bg-mist-800">
+        <button
+          className="bg-mist-500 w-full p-2 text-white uppercase text-lg cursor-pointer hover:bg-mist-800 disabled:opacity-30"
+          disabled={!puedeReiniciarApp()}
+          onClick={handleReset}
+        >
           Reiniciar
         </button>
       </div>

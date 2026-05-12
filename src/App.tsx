@@ -1,10 +1,15 @@
-import { useReducer } from "react";
+import { useEffect, useReducer } from "react";
 import { Form } from "./components/Form";
 import { activityReducer, initialState } from "./reducers/activityReducer";
 import { ActivityList } from "./components/ActivityList";
+import { CalorieTracker } from "./components/CalorieTracker";
 
 function App() {
   const [state, dispatch] = useReducer(activityReducer, initialState);
+
+  useEffect(() => {
+    localStorage.setItem("actividades", JSON.stringify(state.activities));
+  }, [state.activities]);
 
   // console.log(state);
   return (
@@ -35,8 +40,14 @@ function App() {
         </div>
       </section>
 
-      <section className="py-10 bg-hero">
+      <section className="bg-gray-600 py-10">
         <div className="max-w-4xl mx-auto">
+          <CalorieTracker activities={state.activities} />
+        </div>
+      </section>
+
+      <section className="py-10 bg-hero">
+        <div className="max-w-4xl mx-auto space-y-4">
           <ActivityList activities={state.activities} dispatch={dispatch} />
         </div>
       </section>
