@@ -1,4 +1,4 @@
-import { act, useMemo } from "react";
+import { useMemo } from "react";
 import type { InitialState } from "../interfaces";
 import { CalorieDisplay } from "./CalorieDisplay";
 
